@@ -1,0 +1,23 @@
+hello_airflow:
+  default_args:
+    owner: "airflow"
+    start_date: 2025-11-14
+
+  schedule_interval: null
+  catchup: false
+  description: "Test DAG to call Python functions from sampl1.py"
+
+  tasks:
+    call_hello_airflow:
+      operator: "airflow.operators.python.PythonOperator"
+      python_callable_name: "hello_airflow"
+      python_callable_file: "/opt/airflow/python_files/sampl1.py"
+
+    call_print_with_timestamp:
+      operator: "airflow.operators.python.PythonOperator"
+      python_callable_name: "print_with_timestamp"
+      python_callable_file: "/opt/airflow/python_files/sampl1.py"
+      op_args: ["Abdul Wasay", 21, "2025-11-14 12:00:00"]
+
+  dependencies:
+    call_hello_airflow: [call_print_with_timestamp]

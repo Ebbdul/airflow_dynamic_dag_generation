@@ -1,0 +1,14 @@
+hello_islamabad:
+  default_args:
+    owner: "airflow"
+    start_date: 2025-11-14
+
+  schedule_interval: null
+  catchup: false
+  description: "Test DAG to print Hello Islamabad using BashOperator"
+
+  tasks:
+    print_hello:
+      operator: "airflow.operators.bash.BashOperator"
+      bash_command: "echo 'Hello Islamabad'"
+

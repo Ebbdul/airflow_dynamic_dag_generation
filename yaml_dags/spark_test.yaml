@@ -1,0 +1,14 @@
+spark_testing_dag:
+  default_args:
+    owner: "airflow"
+    start_date: 2025-10-27
+
+  schedule_interval: null
+  catchup: false
+  description: "Test DAG to run Spark connection using PythonOperator"
+
+  tasks:
+    run_spark_test:
+      operator: "airflow.operators.python.PythonOperator"
+      python_callable_name: "test_spark_connection"
+      python_callable_file: "/opt/airflow/python_files/spark_test.py"
