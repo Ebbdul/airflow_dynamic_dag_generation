@@ -1,0 +1,11 @@
+dag_id,task_id,operator,python_callable_name,python_callable_file,bash_command,spark_app_file,op_args,task_group_name,task_group_tooltip,downstream,condition_callable
+branch_testing,decide_branch,airflow.operators.python.BranchPythonOperator,choose_branch,/opt/airflow/python_files/branch_test_functions.py,,,,,,"task_branch_high,task_branch_low",
+branch_testing,task_branch_high,airflow.operators.python.PythonOperator,run_high_branch,/opt/airflow/python_files/branch_test_functions.py,,,,,,,
+branch_testing,task_branch_low,airflow.operators.python.PythonOperator,run_low_branch,/opt/airflow/python_files/branch_test_functions.py,,,,,,,
+group_testing,extract_step,airflow.operators.python.PythonOperator,step_one,/opt/airflow/python_files/group_test_functions.py,,,,group_extract,Extraction group,clean_step,
+group_testing,clean_step,airflow.operators.python.PythonOperator,step_two,/opt/airflow/python_files/group_test_functions.py,,,,group_extract,Extraction group,transform_step,
+group_testing,transform_step,airflow.operators.python.PythonOperator,step_three,/opt/airflow/python_files/group_test_functions.py,,,,group_transform,Transformation group,load_step,
+group_testing,load_step,airflow.operators.python.PythonOperator,step_four,/opt/airflow/python_files/group_test_functions.py,,,,group_load,Load group,,
+hello_airflow,task_hello_world,airflow.operators.python.PythonOperator,hello_world,/opt/airflow/python_files/sampl1.py,,,,,,task_print_with_timestamp,
+hello_airflow,task_print_with_timestamp,airflow.operators.python.PythonOperator,print_with_timestamp,/opt/airflow/python_files/sampl1.py,,,"[""Abdul Wasay"", 21, ""2025-11-14 12:00:00""]",,,task_hello_airflow,
+hello_airflow,task_hello_airflow,airflow.operators.python.PythonOperator,hello_airflow,/opt/airflow/python_files/sampl1.py,,,,,,,

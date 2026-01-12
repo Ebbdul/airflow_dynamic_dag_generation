@@ -1,24 +1,29 @@
-branch_testing:
+branch_testing_1:
   default_args:
     owner: "airflow"
-    start_date: 2025-11-14
-
+    start_date: "2025-11-14"
+    email: null
+    retries: 0
   schedule_interval: null
   catchup: false
   description: "DAG for branching test using Dag-Factory"
-
+  tags: []
+  is_active: true
+  task_groups: {}
   tasks:
     decide_branch:
       operator: "airflow.operators.python.BranchPythonOperator"
       python_callable_name: "choose_branch"
       python_callable_file: "/opt/airflow/python_files/branch_test_functions.py"
-
     task_branch_high:
       operator: "airflow.operators.python.PythonOperator"
       python_callable_name: "run_high_branch"
       python_callable_file: "/opt/airflow/python_files/branch_test_functions.py"
-
     task_branch_low:
       operator: "airflow.operators.python.PythonOperator"
       python_callable_name: "run_low_branch"
       python_callable_file: "/opt/airflow/python_files/branch_test_functions.py"
+  dependencies:
+    decide_branch:
+    - task_branch_high
+    - task_branch_low

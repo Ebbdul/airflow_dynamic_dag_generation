@@ -1,13 +1,14 @@
-group_testing:
+group_testing_1:
   default_args:
     owner: "airflow"
-    start_date: 2025-11-14
-
+    start_date: "2025-11-14"
+    email: null
+    retries: 0
   schedule_interval: null
   catchup: false
   description: "DAG for testing task grouping in Dag-Factory"
-
-  # === DEFINE TASK GROUPS HERE ===
+  tags: []
+  is_active: true
   task_groups:
     group_extract:
       tooltip: "Extraction group"
@@ -15,33 +16,31 @@ group_testing:
       tooltip: "Transformation group"
     group_load:
       tooltip: "Load group"
-
   tasks:
     extract_step:
       operator: "airflow.operators.python.PythonOperator"
       python_callable_name: "step_one"
       python_callable_file: "/opt/airflow/python_files/group_test_functions.py"
       task_group_name: "group_extract"
-
     clean_step:
       operator: "airflow.operators.python.PythonOperator"
       python_callable_name: "step_two"
       python_callable_file: "/opt/airflow/python_files/group_test_functions.py"
       task_group_name: "group_extract"
-
     transform_step:
       operator: "airflow.operators.python.PythonOperator"
       python_callable_name: "step_three"
       python_callable_file: "/opt/airflow/python_files/group_test_functions.py"
       task_group_name: "group_transform"
-
     load_step:
       operator: "airflow.operators.python.PythonOperator"
       python_callable_name: "step_four"
       python_callable_file: "/opt/airflow/python_files/group_test_functions.py"
       task_group_name: "group_load"
-
   dependencies:
-    extract_step: [clean_step]
-    clean_step: [transform_step]
-    transform_step: [load_step]
+    extract_step:
+    - clean_step
+    clean_step:
+    - transform_step
+    transform_step:
+    - load_step

@@ -1,0 +1,4 @@
+﻿dag_id,description,owner,start_date,schedule_interval,catchup,tags,default_email,retries,retry_delay,is_active
+branch_testing,DAG for branching test using Dag-Factory,airflow,11/14/2025,null,FALSE,,,0,,TRUE
+group_testing,DAG for testing task grouping in Dag-Factory,airflow,11/14/2025,null,FALSE,,,0,,TRUE
+hello_airflow,Test DAG to call Python functions from sampl1.py,airflow,11/14/2025,null,FALSE,,,0,,TRUE
